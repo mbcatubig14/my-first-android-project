@@ -12,8 +12,6 @@ $questions_query = "SELECT q.quiz_question_id, question, quiz_choice_id, choice 
 
 $questions_query_result = mysqli_query($con, $questions_query) or die("error loading questions");
 
-$questions_results = array();
-
 encode_result($questions_query_result);
 
 function encode_result($result) {

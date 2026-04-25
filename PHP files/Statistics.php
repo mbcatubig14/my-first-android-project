@@ -22,11 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $stmt = mysqli_stmt_init($con);
 
-    if (!empty($best_score) || $best_score != 0 || !empty($best_category)) {
+    if (!empty($quiz_username) && !empty($best_score) && !empty($best_category)) {
         //Insert best score and best category to the database according to the username
-        $insert_query_result = mysqli_query($con, $insert_stats_query);
         if (mysqli_stmt_prepare($stmt, $insert_stats_query)) {
-          mysqli_stmt_bind_param($stmt, "sis", $best_score, $best_category, $quiz_username);
+          mysqli_stmt_bind_param($stmt, "iss", $best_score, $best_category, $quiz_username);
 
           mysqli_stmt_execute($stmt);
 
@@ -34,6 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
+
+    $response = ['scores' => [], 'category' => []];
 
     //Get best_score data from database
     if (mysqli_stmt_prepare($stmt, $best_score_query)) {

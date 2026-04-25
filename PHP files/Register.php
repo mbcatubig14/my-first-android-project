@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $quiz_userpassword = $_POST['quiz_userpassword'];
     $quiz_useremail = $_POST['quiz_useremail'];
 
-    if ($quiz_username == "" && $quiz_userpassword == "" && $quiz_useremail == "" ) {
+    if ($quiz_username == "" || $quiz_userpassword == "" || $quiz_useremail == "" ) {
         echo 'Please fill all values';
     } else {
         require_once('Database_Connect.php');
